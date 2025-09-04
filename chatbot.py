@@ -20,7 +20,7 @@ def solve_math(expression):
     except:
         return "Sorry, I couldn't solve that."
 
-def get_wikipedia_summary(query):
+def get_summary(query):
     try:
         clean_query = query.replace(".", "").strip()
         results = wikipedia.search(clean_query)
@@ -77,7 +77,7 @@ def chatbot_response(user_input):
     # Wikipedia
     if text.startswith("who is") or text.startswith("what is"):
         query = text.replace("who is", "").replace("what is", "").strip()
-        return get_wikipedia_summary(query)
+        return get_summary(query)
 
     # Fun
     if "toss a coin" in text:
@@ -99,3 +99,4 @@ def chat_with_bot():
 
 if __name__ == "__main__":
     chat_with_bot()
+
